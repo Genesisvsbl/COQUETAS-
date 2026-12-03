@@ -1,6 +1,6 @@
 /* Coquetas Nails Art · service worker: la app abre rápido y se puede instalar.
    Los datos (Supabase) siempre van directo a internet; aquí solo se guarda la página. */
-const CACHE = 'coquetas-v2';
+const CACHE = 'coquetas-v3';
 const SHELL = ['/', '/index.html', '/supabase.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
