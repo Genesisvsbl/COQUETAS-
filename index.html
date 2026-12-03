@@ -733,6 +733,35 @@ h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(22px,2.4vw,28px)}
 .lx .chips{margin-bottom:4px}
 .lx .sv-row{background:var(--card)}
 @media(prefers-reduced-motion:reduce){.lx-tick>div{animation:none}}
+
+/* ===== Barra superior de marca ===== */
+.demobar{display:flex;align-items:center;gap:2px;justify-content:center;background:#0b0508;color:#b89aa9;font-size:12px;padding:5px max(3vw,12px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.demobar::-webkit-scrollbar{display:none}
+.demobar span{margin-right:10px;letter-spacing:.14em;text-transform:uppercase;font-size:10px;font-weight:700;color:#8a6c7b}
+.demobar a{color:#d9bfcc;text-decoration:none;padding:3px 11px;border-radius:999px;font-weight:600}
+.demobar a:hover{color:#fff}.demobar a.on{background:rgba(255,255,255,.12);color:#fff}
+.top{background:rgba(23,11,18,.94)!important;border-bottom:1px solid rgba(255,255,255,.07)!important;color:#f6e9ef;backdrop-filter:blur(14px) saturate(1.3)}
+.top-in{max-width:none!important;padding:0 max(3vw,14px)!important;min-height:66px!important;gap:28px!important}
+.bm{gap:12px}
+.bm img{width:40px!important;height:40px!important;box-shadow:0 0 0 1px rgba(255,255,255,.18)!important}
+.bm .bw{display:grid!important;line-height:1}
+.bw b{font-family:"Great Vibes",cursive;font-size:29px!important;color:#f6a9c6!important;font-weight:400}
+.bw em{font-style:normal;font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:#d6b7c6;margin-top:1px;padding-left:2px}
+.hnav{display:flex;gap:30px;margin:0 auto;align-items:center}
+.hnav a,.hnav button{background:none;border:0;border-bottom:1px solid transparent;color:#dcc3cf;font:700 11.5px Manrope,system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;text-decoration:none;padding:9px 0;transition:color .2s,border-color .2s}
+.hnav a:hover,.hnav button:hover,.hnav .on{color:#fff;border-bottom-color:#f6a9c6}
+.hctx{margin-right:auto;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cfb3c1;font-weight:700;border-left:1px solid rgba(255,255,255,.14);padding-left:20px}
+.hact{display:flex;gap:10px;align-items:center;margin-left:auto}
+.hnav~.hact{margin-left:0}
+.hbook{display:inline-flex;align-items:center;min-height:42px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(180deg,#fff,#eadde3);color:#2a0e1c;font:800 11.5px Manrope,system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;white-space:nowrap;box-shadow:0 8px 24px -12px rgba(246,169,198,.6)}
+.hbook:hover{background:#fff}
+.inst{background:transparent!important;border:1px solid rgba(255,255,255,.28)!important;color:#fbeef4!important;margin-left:0!important;min-height:42px!important;padding:0 16px!important;font-size:12px!important}
+.side{top:66px!important;height:calc(100dvh - 66px)!important}
+.adm{min-height:calc(100dvh - 66px)!important}
+.lx-hero{padding-top:80px}
+@media(max-width:980px){.hnav{display:none}.hctx{display:none}}
+@media(max-width:900px){.side{height:auto!important}}
+@media(max-width:560px){.top-in{min-height:58px!important;gap:10px!important}.side{top:58px!important}.bm img{width:34px!important;height:34px!important}.bw b{font-size:25px!important}.bw em{font-size:8.5px;letter-spacing:.3em}.hbook{min-height:38px;padding:0 15px;font-size:10.5px;letter-spacing:.12em}.inst{min-height:38px!important;padding:0 11px!important}.inst span{display:none}.demobar{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -745,6 +774,7 @@ h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(22px,2.4vw,28px)}
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
 </head>
 <body>
+<div class="demobar" id="demobar"></div>
 <header class="top"><div class="top-in" id="topbar"></div></header>
 <main id="app" aria-live="polite"></main>
 <nav class="bnav" id="bnav" aria-label="Navegación de la clienta"></nav>
@@ -3279,8 +3309,11 @@ const route=()=>(location.hash||'#inicio').slice(1);
 /* ---------- barra superior ---------- */
 function renderTop(){
   const r=route(),role=['salon'].includes(r)?'salon':r==='chica'?'chica':r==='propuesta'?'propuesta':'cliente';
-  $('#topbar').innerHTML=`<a class="bm" href="#inicio"><img src="${LOGO}" alt=""><span><b>Coquetas</b><em class="na">Nails Art</em><small>Demo</small></span></a>
-  ${canInstall()?`<button class="inst" data-a="install">${ic('download','sm')}<span>Instalar app</span></button>`:''}<nav class="roles" aria-label="Vistas del demo">${[['inicio','cliente','Clienta','heart'],['salon','salon','Salón','home'],['chica','chica','Equipo','user'],['propuesta','propuesta','Propuesta','trend']].map(x=>`<a href="#${x[0]}" class="${role===x[1]?'on':''}">${ic(x[3])}<span>${x[2]}</span></a>`).join('')}</nav>`;
+  const isCl=role==='cliente';
+  $('#demobar').innerHTML=`<span>Demo · ver como</span>${[['inicio','cliente','Clienta'],['salon','salon','Salón'],['chica','chica','Equipo'],['propuesta','propuesta','Propuesta']].map(x=>`<a href="#${x[0]}" class="${role===x[1]?'on':''}">${x[2]}</a>`).join('')}`;
+  $('#topbar').innerHTML=`<a class="bm" href="#inicio" aria-label="Coquetas Nails Art, inicio"><img src="${LOGO}" alt=""><span class="bw"><b>Coquetas</b><em>Nails Art</em></span></a>
+  ${isCl?`<nav class="hnav" aria-label="Secciones">${[['servicios','Servicios'],['trabajo','Nuestro trabajo'],['preguntas','Preguntas']].map(x=>`<button data-a="goto" data-v="${x[0]}">${x[1]}</button>`).join('')}<a href="#mis-citas" class="${r==='mis-citas'?'on':''}">Mis citas</a></nav>`:`<span class="hctx">${role==='salon'?'Panel del salón':role==='chica'?'Agenda del equipo':'Propuesta'}</span>`}
+  <div class="hact">${canInstall()?`<button class="inst" data-a="install" aria-label="Instalar app">${ic('download','sm')}<span>Instalar app</span></button>`:''}${isCl&&r!=='reservar'?`<button class="hbook" data-a="go-book">Agendar cita</button>`:''}</div>`;
   const cl=role==='cliente'&&r!=='reservar';
   $('#bnav').style.display=cl?'':'none';
   $('#bnav').innerHTML=cl?`<a href="#inicio" class="${r==='inicio'?'on':''}">${ic('home')}Inicio</a><button data-a="stories" data-v="recientes">${ic('image')}Historias</button><button class="fab" data-a="go-book">${ic('calendar')}Reservar</button><a href="#mis-citas" class="${r==='mis-citas'?'on':''}">${ic('user')}Mis citas</a>`:'';
@@ -3346,7 +3379,7 @@ function vHome(){
   <ul class="lx-facts"><li>${ic('clock','sm')}${open}</li>${nx?`<li>${ic('sparkle','sm')}Próximo cupo: ${dRel(nx.k)}, ${hm(nx.t)}</li>`:''}</ul></div>
   <span class="lx-cue">Desliza</span></section>
   <div class="lx-tick" aria-hidden="true"><div>${[0,1].map(()=>svcs.map(x=>`<span>${esc(x.n)}</span>`).join('<b>✦</b>')).join('<b>✦</b>')}<b>✦</b></div></div>
-  <section class="lx lx-l"><div class="wrap"><div class="lx-head">${eb('Historias')}<h2>Nuestro <em>trabajo.</em></h2><p>Toca una historia. Si te enamoras de un diseño, lo agendas desde ahí mismo.</p></div>${storyRow()}</div></section>
+  <section class="lx lx-l" id="trabajo"><div class="wrap"><div class="lx-head">${eb('Historias')}<h2>Nuestro <em>trabajo.</em></h2><p>Toca una historia. Si te enamoras de un diseño, lo agendas desde ahí mismo.</p></div>${storyRow()}</div></section>
   <section class="lx lx-l" style="padding-top:0"><div class="wrap"><div class="lx-head">${eb('Servicios')}<h2>Elige <em>tu momento.</em></h2><p>Toca una categoría para ver precios y duración.</p></div><div class="cats">${CATS.map(c=>{const L=svcs.filter(x=>x.cat===c.id);if(!L.length)return'';return `<button class="catc" data-a="catgo" data-v="${c.id}" style="${bgu(catImg(c.id))}"><span><small class="lx-k">${L.length} servicios</small><b>${c.n}</b><small>desde ${money(Math.min(...L.map(x=>x.price)))}</small></span></button>`}).join('')}</div></div></section>
   <section class="lx lx-l" id="servicios" style="padding-top:0"><div class="wrap"><div class="lx-head row"><div>${eb('Carta')}<h2>Todos los <em>servicios.</em></h2></div><p>Escoge uno o varios: los organizamos seguidos para que no esperes.</p></div>${catChips()}${svcRows(homeCat)}</div></section>
   <section class="lx lx-d"><div class="wrap"><div class="lx-head c">${eb('Por qué Coquetas')}<h2>Contigo en <em>cada detalle.</em></h2></div>
@@ -3356,7 +3389,7 @@ function vHome(){
   <section class="lx lx-d"><div class="wrap"><div class="lx-head c">${eb('Así reservas')}<h2>Cuatro <em>pasos.</em></h2></div><ol class="lx-steps">
   ${[['Escoge','Uno o varios servicios, con precio y duración a la vista.'],['Tu profesional','O deja que el sistema te asigne la que tenga espacio.'],['Tu horario','Solo ves cupos libres de verdad.'],['Separa',`Pagas ${money(s.deposit)} y te llega la confirmación.`]].map((x,i)=>`<li><span>0${i+1}</span><b>${x[0]}</b><p>${x[1]}</p></li>`).join('')}</ol>
   <div class="lx-cta c"><button class="lx-btn pri" data-a="go-book">Empezar mi reserva ${ic('chevR','sm')}</button></div></div></section>
-  <section class="lx lx-l"><div class="wrap lx-faqw"><div class="lx-head">${eb('Preguntas')}<h2>Lo que más <em>nos preguntan.</em></h2><a class="lx-btn" href="#mis-citas">Ver mis citas</a></div><div class="lx-faq">${faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></div></section>
+  <section class="lx lx-l" id="preguntas"><div class="wrap lx-faqw"><div class="lx-head">${eb('Preguntas')}<h2>Lo que más <em>nos preguntan.</em></h2><a class="lx-btn" href="#mis-citas">Ver mis citas</a></div><div class="lx-faq">${faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></div></section>
   <section class="lx lx-d lx-end"><div class="wrap lx-head c"><img src="${LOGO}" alt="Coquetas Nails Art"><h2>Tu cita <em>empieza hoy.</em></h2><div class="lx-cta c"><button class="lx-btn pri" data-a="go-book">Agendar mi cita ${ic('chevR','sm')}</button></div></div></section>
   <footer class="lx-ft"><div class="wrap"><div><b>${esc(s.salon)}</b><span>${esc(s.address)}</span><span>WhatsApp ${phoneFmt(s.whatsapp)}</span></div><div><a href="#mis-citas">Mis citas</a><button data-a="pol">Políticas de reserva</button>${canInstall()?'<button data-a="install">Instalar la app</button>':''}</div><small>© ${new Date().getFullYear()} ${esc(s.salon)} · Hecho por 1A Automatización &amp; Aplicación Integral</small></div></footer>${cartBar()}`;
 }
@@ -3970,6 +4003,7 @@ const A={
   'it-start':v=>{const[id,i]=v.split('|'),a=appt(id);a.items[+i].started=true;if(a.status==='confirmada')a.status='en curso';a.log.push([Date.now(),stf(a.items[+i].staff).n+' empezó '+svc(a.items[+i].svc).n]);save();render()},
   'it-done':v=>{const[id,i]=v.split('|'),a=appt(id);a.items[+i].done=true;a.log.push([Date.now(),stf(a.items[+i].staff).n+' terminó '+svc(a.items[+i].svc).n]);if(a.items.every(x=>x.done))toast('Servicio terminado. El salón cobra el saldo','check');save();render()},
   mclose:()=>closeModal(),
+  goto:v=>{const go=()=>{const e=document.getElementById(v);e&&e.scrollIntoView({behavior:'smooth',block:'start'})};if(route()!=='inicio'){location.hash='inicio';setTimeout(go,80)}else go()},
   install:async()=>{if(INST){INST.prompt();try{await INST.userChoice}catch(e){}INST=null;renderTop();return}
     modal({title:'Instala la app en tu iPhone',icon:'download',body:`<ol class="ol"><li><span>Abre esta página en <b>Safari</b>.</span></li><li><span>Toca el botón <b>Compartir</b> (el cuadrito con la flecha hacia arriba).</span></li><li><span>Baja y toca <b>Agregar a inicio</b>, luego <b>Agregar</b>.</span></li></ol><p class="mut small">Te queda el ícono de Coquetas en la pantalla y abre como una app, a pantalla completa.</p>`,acts:'<button class="btn pri" data-a="mclose">Entendido</button>'})},
   pol:()=>modal({title:'Políticas de reserva',body:polList(),acts:'<button class="btn pri" data-a="mclose">Entendido</button>'}),
