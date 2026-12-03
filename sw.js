@@ -1,6 +1,6 @@
 /* Coquetas Nails Art · service worker: la app abre rápido y se puede instalar.
    Los datos (Supabase) siempre van directo a internet; aquí solo se guarda la página. */
-const CACHE = 'coquetas-v3';
+const CACHE = 'coquetas-v4';
 const SHELL = ['/', '/index.html', '/supabase.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -11,6 +11,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (req.mode === 'navigate' && url.pathname.startsWith('/demo')) return; // la demo va siempre directo
   if (req.mode === 'navigate') {
     // primero internet (siempre la versión nueva); sin internet, la guardada
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(k => k.put('/index.html', c)); return r; })
