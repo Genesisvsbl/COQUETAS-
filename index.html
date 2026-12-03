@@ -62,7 +62,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .st .i{width:14px;height:14px;stroke-width:2}
 .st-ok{background:var(--okSoft);color:var(--ok)}.st-warn{background:var(--warnSoft);color:var(--warn)}.st-bad{background:var(--badSoft);color:var(--bad)}.st-mute{background:var(--muteSoft);color:var(--mute)}.st-rose{background:var(--roseSoft);color:var(--rose)}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:15px;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--c,#ccc);background:var(--c,#ccc)}
-.av.lg{width:56px;height:56px;font-size:20px}
+.av.lg{width:56px;height:56px;font-size:20px;display:grid;place-items:center;color:#fff}
 /* formulario */
 label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
 label.f>span.h{font-weight:500;color:var(--ink3);font-size:13px}
@@ -418,7 +418,6 @@ td.r,th.r{text-align:right}
 .img-zoom{max-width:100%;border-radius:12px}
 
 /* ===== Lenguaje boutique: esquinas rectas, cortes del hexágono del logo, marcos dorados ===== */
-*,*::before,*::after{border-radius:0!important}
 .bm img,.ring,.ring img,.ring-g,.sv-hd img,.mosaic .ring img{border-radius:50%!important}
 :root{--cut:12px;--chamf:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));--hex:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
 h1,h2{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;font-weight:600;letter-spacing:-.015em}
@@ -524,8 +523,8 @@ details.fold{border-color:var(--line2)}
 .dc.today .dw{color:var(--rose)}.mc.today b{color:var(--rose)}
 .dc.on,.mc.on{background:var(--rose);border-color:var(--rose);color:var(--onrose);clip-path:var(--chamf);--cut:10px}
 .dc.on .dw{color:inherit;opacity:.85}.dc.on .lv u,.mc.on .lv u{background:currentColor!important;opacity:.85}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;font-weight:600;color:var(--ink3)}
-.lg span{display:flex;align-items:center;gap:6px}.lg s{font-family:"Bodoni Moda",Georgia,serif;font-size:14px}
+.calg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;font-weight:600;color:var(--ink3)}
+.calg span{display:flex;align-items:center;gap:6px}.calg s{font-family:"Bodoni Moda",Georgia,serif;font-size:14px}
 .dsel{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 4px;padding-top:4px;scroll-margin-top:80px}
 .dsel h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-size:24px;font-weight:600}
 .dsel small{color:var(--ink2);font-weight:700}
@@ -540,6 +539,108 @@ details.fold{border-color:var(--line2)}
 @keyframes pulse{50%{transform:scale(1.08);background:color-mix(in srgb,var(--rose) 25%,var(--roseSoft))}}
 .demo-sim{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px;border:1px dashed var(--line2);width:100%}
 .demo-sim span{width:100%;color:var(--ink3);font-weight:700}
+
+/* ===== Acabado profesional: sobrio, preciso, un solo acento ===== */
+:root{--rs:6px;--rc:10px}
+body{font-size:15.5px;letter-spacing:-.003em}
+h1,h2,.cal-m,.dsel h3{font-family:Manrope,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.025em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(22px,2.4vw,28px)}
+.kpi .v,.amt,.res .big,.nextc .big,.ticket .code,.day b,.tli .tm,.dc b,.mc b{font-family:Manrope,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi .v{font-size:clamp(28px,2.6vw,36px)}
+.card::after,.card::before{display:none!important}
+.card{box-shadow:0 1px 2px rgba(60,20,40,.05);border-color:var(--line)}
+:root[data-theme=dark] .card{box-shadow:none}
+.btn.pri,.cartbar,.kpi.hero2,.nextc,.slot.on,.pchip.on,.mosaic>.t,.catc,.toast,.sv-ft .btn,.quick,.dc.on,.mc.on,.bnav .fab{clip-path:none!important}
+.card,.md,details.fold,.agw,.plan,.sv-row,.pro,.mc.card,.catc,.mosaic>.t,.gal button,.sgal button,.qrw,.drop,.ticket,.cartbar,.quick,.cal,.toast,.sum,.res,.nextc,.tli .card,.sv-in{border-radius:var(--rc)!important}
+.btn,.in,select.in,textarea.in,.chip,.slot,.dc,.mc,.cp,.note,.timer,.roles,.pmt,.xb,.side button,.stepper,.pchip,.st,.day,.ag .blk,.bar .tr,.bar .tr i,.th,.th-up,.sv-row .ic,.steps4 .ic,.flow .ic,.side .bd,.tog input{border-radius:var(--rs)!important}
+.roles a{border-radius:4px!important}
+.tog input,.tog input::after{border-radius:999px!important}
+.av,.ok-ic,.stepper li i,.hexspin,.bm img,.ring,.ring img,.sv-hd img,.lg img{clip-path:none!important;border-radius:50%!important}
+.sv-row .ic,.steps4 .ic,.flow .ic{clip-path:none!important;width:42px;height:42px}
+.side .bd{clip-path:none!important;border-radius:999px!important;min-width:22px}
+/* botones */
+.btn{min-height:40px;padding:0 16px;font-size:14.5px;border:1px solid var(--line2);background:var(--card);color:var(--ink);letter-spacing:0}
+.btn:hover{background:var(--card2);color:var(--ink);border-color:var(--line2)}
+.btn.lg{min-height:48px;padding:0 22px;font-size:15.5px}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13.5px}
+.btn.pri{background:var(--rose);border-color:var(--rose);color:var(--onrose);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 1px 2px rgba(120,20,60,.25)}
+.btn.pri:hover{background:var(--rose2);border-color:var(--rose2);color:var(--onrose)}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--card2)}
+.btn.badb{color:var(--bad);border-color:var(--line2)}.btn.badb:hover{background:var(--badSoft);color:var(--bad)}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+/* barra superior */
+.top{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.roles{border:1px solid var(--line2);padding:3px;gap:2px;background:var(--card2)}
+.roles a{min-height:34px;border-right:0;font-size:13.5px}
+.roles a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+:root[data-theme=dark] .roles a.on{background:var(--card2);box-shadow:0 0 0 1px var(--line2)}
+/* panel */
+.adm{grid-template-columns:240px minmax(0,1fr);max-width:1440px}
+.side{padding:20px 12px;background:var(--bg)}
+.side h5{font-size:11.5px;letter-spacing:.02em;text-transform:none;color:var(--ink3);margin:18px 12px 6px}
+.side button{min-height:40px;font-size:14.5px;font-weight:600;color:var(--ink2);gap:12px}
+.side button .i{width:18px;height:18px}
+.side button:hover{background:var(--card2);color:var(--ink)}
+.side button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(60,20,40,.05)}
+.side button.on .i{color:var(--rose)}
+.amain{padding:28px clamp(16px,3vw,40px) 60px;max-width:1200px}
+.ah{margin-bottom:22px;align-items:center}
+.ah h2{font-size:26px}
+.ah p{font-size:14.5px;margin-top:4px}
+.bento{gap:14px}
+.kpi{padding:18px 20px;gap:6px}
+.kpi .lb{font-size:13px;font-weight:600;color:var(--ink2);gap:8px}
+.kpi .lb .i{width:16px;height:16px;color:var(--ink3)}
+.kpi small{font-size:12.5px}
+.kpi.hero2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.kpi.hero2 .lb,.kpi.hero2 small{color:var(--ink2);opacity:1}
+.kpi.hero2 .lb .i{color:var(--rose)}
+.kpi.hero2 .v{color:var(--rose)}
+.g2{gap:14px;margin-top:14px}
+.card.pad h3,.sec>h3{font-size:16px;font-weight:700}
+.empty{padding:28px 18px;font-size:14.5px}
+.empty .i{width:28px;height:28px;color:var(--ink3)}
+.li{padding:12px 6px;border-radius:0}
+.li:hover{background:var(--card2)}
+.st{border:0;padding:3px 9px 3px 7px;font-size:12.5px}
+.st-ok{background:var(--okSoft)!important}.st-warn{background:var(--warnSoft)!important}.st-bad{background:var(--badSoft)!important}.st-mute{background:var(--muteSoft)!important}.st-rose{background:var(--roseSoft)!important}
+.av{box-shadow:none;font-size:13px}
+.bar .tr{height:8px;border:0;background:var(--muteSoft)}
+.sec{padding:20px}
+.ag .blk{border-left-width:3px}
+.agw{box-shadow:0 1px 2px rgba(60,20,40,.05)}
+.res,.sum{border-top:1px solid var(--line)}
+.nextc{background:var(--ink);color:var(--bg)}
+/* cliente */
+.chip{min-height:36px;border-color:var(--line2);background:var(--card);font-size:13.5px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sv-row{border-left-width:1px}
+.sv-row.on{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 5%,var(--card));box-shadow:0 0 0 1px var(--rose)}
+.sv-row .ck{border-radius:50%!important}
+.stepper{border:1px solid var(--line);background:var(--card);overflow:hidden}
+.stepper li{border-right:1px solid var(--line);background:transparent;font-size:13px}
+.stepper li.on{background:var(--card2);color:var(--ink)}
+.stepper li.on i{background:var(--rose);color:var(--onrose)}
+.day{border-top-width:1px}.day.on{border-top-color:var(--ink)}
+.dc,.mc{border-color:var(--line)}
+.dc.on,.mc.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dc.on .lv u,.mc.on .lv u{background:currentColor!important;opacity:.7}
+.slot{border-color:var(--line2)}.slot:hover{background:var(--card2);color:var(--ink)}
+.slot.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.quick{background:var(--card);border-color:var(--line2)}
+.quick>.i{color:var(--rose)}
+.note{border-left-width:0}
+.timer{border-left-width:0;font-size:14.5px}
+.mosaic>.t{box-shadow:0 20px 40px -24px rgba(120,30,70,.45)}
+.qrw{outline:0;box-shadow:0 0 0 1px var(--line2),0 12px 30px -16px rgba(120,30,70,.35)}
+.bnav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));border-width:1px;border-radius:14px!important;padding:5px;box-shadow:0 10px 30px -10px rgba(60,10,35,.35);justify-content:center}
+.bnav a,.bnav button{flex:none;min-width:70px;border-radius:10px!important}
+.bnav .on{box-shadow:none;background:var(--card2);color:var(--ink)}
+.bnav .fab{background:var(--rose);color:var(--onrose)}
+.cartbar{bottom:calc(84px + env(safe-area-inset-bottom))}
+.toast{border-radius:8px!important}
+.md{border-radius:14px!important}
+@media(max-width:560px){.md{border-radius:14px 14px 0 0!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -3241,7 +3342,7 @@ function calendar(av){
     const cells=[...Array(pad0)].map(()=>'<span></span>').concat([...Array(dim)].map((_,i)=>calCell(CAL.m+'-'+pad(i+1),av,'mc')));
     body=head(MESC(f),'',  'mp','mn',CAL.m<=T.slice(0,7),CAL.m>=last.slice(0,7))+`<div class="mg">${['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<span class="mh">${x}</span>`).join('')}${cells.join('')}</div>`;
   }
-  return `<div class="card cal">${body}<div class="lg"><span><i class="lv l3"><u></u></i>Mucho espacio</span><span><i class="lv l1"><u></u></i>Pocos cupos</span><span><i class="lv l0"><u></u></i>Lleno</span><span><s>8</s>Cerrado</span></div></div>`;
+  return `<div class="card cal">${body}<div class="calg"><span><i class="lv l3"><u></u></i>Mucho espacio</span><span><i class="lv l1"><u></u></i>Pocos cupos</span><span><i class="lv l0"><u></u></i>Lleno</span><span><s>8</s>Cerrado</span></div></div>`;
 }
 function st3(){
   const T=today(),ids=B.svcs,ign=B.mode==='resched'?B.resched:null,ahead=S.settings.ahead;
