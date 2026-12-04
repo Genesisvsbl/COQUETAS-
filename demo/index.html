@@ -791,6 +791,13 @@ h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(22px,2.4vw,28px)}
 .salg .s0{grid-row:span 2}.salg .s1{grid-row:span 2}
 @media(max-width:760px){.salg{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 180px}.salg .s1{grid-row:span 1}.salg .s2{grid-column:span 1}.salg .s3{grid-column:span 2}}
 @media(max-width:760px){.cats .catc:first-child{grid-column:span 2;aspect-ratio:16/10}}
+.sv-cta{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 18px;text-align:left;justify-content:flex-start}
+.sv-cta svg{flex:none}
+.sv-cl{display:grid;min-width:0;flex:1;line-height:1.2}
+.sv-cl b{font-size:15px}
+.sv-cl small{font-size:12.5px;font-weight:500;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-cp{flex:none;font-weight:800;font-size:15px;white-space:nowrap}
+.sv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;background:#000}
 </style>
 </head>
 <body>
@@ -3191,6 +3198,7 @@ const NOTES_DEF=['Todos los precios de uñas son con diseños básicos.','Los di
 const notesOf=()=>Array.isArray(S.settings.notes)?S.settings.notes:NOTES_DEF;
 const pTxt=s=>s.quote?'A cotizar':(s.from?'desde ':'')+money(s.price);
 const bimg=s=>s&&(s.before||PH[s.bph])||null;
+const vidOf=s=>s&&(s.vid||PH['v_'+s.ph])||null;
 const catOf=id=>CATS.find(c=>c.id===id)||CATS[0];
 const BLOCK=['hold','verificando','confirmada','en curso','finalizada','no asistió'];
 const ST={hold:{t:'Esperando anticipo',c:'warn',i:'clock'},verificando:{t:'Verificando anticipo',c:'warn',i:'receipt'},confirmada:{t:'Confirmada',c:'ok',i:'check'},'en curso':{t:'En curso',c:'rose',i:'sparkle'},finalizada:{t:'Finalizada',c:'mute',i:'heart'},'no asistió':{t:'No asistió',c:'bad',i:'x'},cancelada:{t:'Cancelada',c:'mute',i:'x'},expirada:{t:'Horario liberado',c:'mute',i:'clock'},rechazada:{t:'Anticipo rechazado',c:'bad',i:'alert'}};
@@ -3384,7 +3392,7 @@ function storyGroups(){
   CATS.forEach(c=>{const l=S.stories.filter(s=>s.pin&&s.cat===c.id).sort((a,b)=>b.at-a.at);if(l.length)g.push({id:c.id,n:c.n,list:l})});
   return g;
 }
-const PH={"ba_collage_antes": "/fotos/ba_collage_antes.webp", "ba_collage_despues": "/fotos/ba_collage_despues.webp", "ba_manos_antes": "/fotos/ba_manos_antes.webp", "ba_manos_despues": "/fotos/ba_manos_despues.webp", "ba_rostro_antes": "/fotos/ba_rostro_antes.webp", "ba_rostro_despues": "/fotos/ba_rostro_despues.webp", "blower_c": "/fotos/blower_c.webp", "cejas_micro1": "/fotos/cejas_micro1.webp", "cejas_micro2": "/fotos/cejas_micro2.webp", "cejas_proceso": "/fotos/cejas_proceso.webp", "equipo": "/fotos/equipo.webp", "facial_hombre": "/fotos/facial_hombre.webp", "facial_tratamiento": "/fotos/facial_tratamiento.webp", "grupo": "/fotos/grupo.webp", "labios_c": "/fotos/labios_c.webp", "pelo_largo": "/fotos/pelo_largo.webp", "pelo_liso_c": "/fotos/pelo_liso_c.webp", "pestanas_c": "/fotos/pestanas_c.webp", "pestanas_proceso": "/fotos/pestanas_proceso.webp", "quiro_pies": "/fotos/quiro_pies.webp", "salon": "/fotos/salon.webp", "salon_trabajo": "/fotos/salon_trabajo.webp", "tinte_c": "/fotos/tinte_c.webp", "u_almendra_nude": "/fotos/u_almendra_nude.webp", "u_azul": "/fotos/u_azul.webp", "u_blanco_oro": "/fotos/u_blanco_oro.webp", "u_chocolate_flor": "/fotos/u_chocolate_flor.webp", "u_dorado_puntos": "/fotos/u_dorado_puntos.webp", "u_flor_amarilla": "/fotos/u_flor_amarilla.webp", "u_flores_blancas": "/fotos/u_flores_blancas.webp", "u_francesa_3d": "/fotos/u_francesa_3d.webp", "u_francesa_rosa": "/fotos/u_francesa_rosa.webp", "u_fresas": "/fotos/u_fresas.webp", "u_mariposa": "/fotos/u_mariposa.webp", "u_marron_frances": "/fotos/u_marron_frances.webp", "u_natural_rubber": "/fotos/u_natural_rubber.webp", "u_nude_estrella": "/fotos/u_nude_estrella.webp", "u_roja_clasica": "/fotos/u_roja_clasica.webp", "u_roja_coral": "/fotos/u_roja_coral.webp", "u_rojo_cereza": "/fotos/u_rojo_cereza.webp", "u_rojo_corazones": "/fotos/u_rojo_corazones.webp", "u_rojo_cromo": "/fotos/u_rojo_cromo.webp", "u_rojo_flor": "/fotos/u_rojo_flor.webp", "u_stiletto": "/fotos/u_stiletto.webp", "u_turquesa": "/fotos/u_turquesa.webp", "u_vino": "/fotos/u_vino.webp", "u_vino_oscuro": "/fotos/u_vino_oscuro.webp"};
+const PH={"ba_collage_antes": "/fotos/ba_collage_antes.webp", "ba_collage_despues": "/fotos/ba_collage_despues.webp", "ba_manos_antes": "/fotos/ba_manos_antes.webp", "ba_manos_despues": "/fotos/ba_manos_despues.webp", "ba_rostro_antes": "/fotos/ba_rostro_antes.webp", "ba_rostro_despues": "/fotos/ba_rostro_despues.webp", "blower_c": "/fotos/blower_c.webp", "cejas_micro1": "/fotos/cejas_micro1.webp", "cejas_micro2": "/fotos/cejas_micro2.webp", "cejas_proceso": "/fotos/cejas_proceso.webp", "equipo": "/fotos/equipo.webp", "facial_hombre": "/fotos/facial_hombre.webp", "facial_tratamiento": "/fotos/facial_tratamiento.webp", "grupo": "/fotos/grupo.webp", "labios_c": "/fotos/labios_c.webp", "pelo_largo": "/fotos/pelo_largo.webp", "pelo_liso_c": "/fotos/pelo_liso_c.webp", "pestanas_c": "/fotos/pestanas_c.webp", "pestanas_proceso": "/fotos/pestanas_proceso.webp", "quiro_pies": "/fotos/quiro_pies.webp", "salon": "/fotos/salon.webp", "salon_trabajo": "/fotos/salon_trabajo.webp", "tinte_c": "/fotos/tinte_c.webp", "u_almendra_nude": "/fotos/u_almendra_nude.webp", "u_azul": "/fotos/u_azul.webp", "u_blanco_oro": "/fotos/u_blanco_oro.webp", "u_chocolate_flor": "/fotos/u_chocolate_flor.webp", "u_dorado_puntos": "/fotos/u_dorado_puntos.webp", "u_flor_amarilla": "/fotos/u_flor_amarilla.webp", "u_flores_blancas": "/fotos/u_flores_blancas.webp", "u_francesa_3d": "/fotos/u_francesa_3d.webp", "u_francesa_rosa": "/fotos/u_francesa_rosa.webp", "u_fresas": "/fotos/u_fresas.webp", "u_mariposa": "/fotos/u_mariposa.webp", "u_marron_frances": "/fotos/u_marron_frances.webp", "u_natural_rubber": "/fotos/u_natural_rubber.webp", "u_nude_estrella": "/fotos/u_nude_estrella.webp", "u_roja_clasica": "/fotos/u_roja_clasica.webp", "u_roja_coral": "/fotos/u_roja_coral.webp", "u_rojo_cereza": "/fotos/u_rojo_cereza.webp", "u_rojo_corazones": "/fotos/u_rojo_corazones.webp", "u_rojo_cromo": "/fotos/u_rojo_cromo.webp", "u_rojo_flor": "/fotos/u_rojo_flor.webp", "u_stiletto": "/fotos/u_stiletto.webp", "u_turquesa": "/fotos/u_turquesa.webp", "u_vino": "/fotos/u_vino.webp", "u_vino_oscuro": "/fotos/u_vino_oscuro.webp", "v_cejas_micro2": "/fotos/v_cejas_micro2.mp4", "v_facial_hombre": "/fotos/v_facial_hombre.mp4", "v_facial_tratamiento": "/fotos/v_facial_tratamiento.mp4", "v_pelo_largo": "/fotos/v_pelo_largo.mp4", "v_pestanas_proceso": "/fotos/v_pestanas_proceso.mp4", "v_u_francesa_3d": "/fotos/v_u_francesa_3d.mp4", "v_u_fresas": "/fotos/v_u_fresas.mp4"};
 const CATART={manos:{k:'nails',s:'chrome',p:['#e889b0','#f9d3e3'],bg:['#3b1427','#a33a6c']},pies:{k:'nails',s:'ombre',p:['#ff8a7a','#ffd9cf'],bg:['#ffe8dc','#f7a99a']},quiro:{k:'nails',s:'ombre',p:['#ff8a7a','#ffd9cf'],bg:['#ffe8dc','#f7a99a'],seed:3},facial:{k:'lash',bg:['#fbe3ea','#e7b7c6']},cabello:{k:'hair',p:['#3b2216','#9a6a3f','#e3b98a'],bg:['#f9e9df','#e9c6b2']},mirada:{k:'lash',bg:['#fde1eb','#eab1c8']}};
 const svcImg=sv=>sv&&(sv.img||PH['svc_'+sv.id]||PH[SVPH[sv.id]])||null;
 const CATPH={manos:'u_chocolate_flor',quiro:'quiro_pies',mirada:'cejas_micro2',facial:'facial_tratamiento',cabello:'pelo_largo'};
@@ -3481,17 +3489,18 @@ function drawStory(){
   const s=SV.list[SV.i];if(!s){closeStories();return}
   if(!SEEN[s.id]){SEEN[s.id]=1;s.views=(s.views||0)+1;if(SB&&!ROLE)SB.rpc('ver_historia',{p_salon:SALON,p_id:s.id}).then(()=>{},()=>{});else save()}
   const sv=svc(s.svc);
-  $('#sroot').innerHTML=`<div class="sv" role="dialog" aria-label="Historias"><button class="sv-nav p" data-a="sprev" aria-label="Anterior">${ic('chevL')}</button><div class="sv-in" style="background-image:url(&quot;${simg(s)}&quot;)"><div class="sv-bars">${SV.list.map((x,j)=>`<i><b style="width:${j<SV.i?100:0}%"></b></i>`).join('')}</div>
+  $('#sroot').innerHTML=`<div class="sv" role="dialog" aria-label="Historias"><button class="sv-nav p" data-a="sprev" aria-label="Anterior">${ic('chevL')}</button><div class="sv-in" style="background-image:url(&quot;${simg(s)}&quot;)">${vidOf(s)?`<video class="sv-vid" src="${vidOf(s)}" poster="${simg(s)}" muted autoplay playsinline loop preload="auto"></video>`:''}<div class="sv-bars">${SV.list.map((x,j)=>`<i><b style="width:${j<SV.i?100:0}%"></b></i>`).join('')}</div>
   <div class="sv-hd"><img src="${LOGO}" alt=""><span>Coquetas Nails Art<br><small>${ago(s.at)} · ${esc(catOf(s.cat).n)}</small></span><button class="sv-x" data-a="sclose" aria-label="Cerrar historias">${ic('x')}</button></div>
   <button class="sv-tap l" data-a="sprev" aria-label="Historia anterior"></button><button class="sv-tap r" data-a="snext" aria-label="Historia siguiente"></button>${bimg(s)?baBox(s,'sv-ba'):''}
-  <div class="sv-ft"><p></p>${sv&&sv.on?`<button class="btn lg" data-a="sbook" data-v="${sv.id}">${ic('calendar')}Quiero este: ${esc(sv.n)} · ${pTxt(sv)}</button>`:''}</div></div><button class="sv-nav n" data-a="snext" aria-label="Siguiente">${ic('chevR')}</button></div>`;
+  <div class="sv-ft"><p></p>${sv&&sv.on?`<button class="btn lg sv-cta" data-a="sbook" data-v="${sv.id}">${ic('calendar')}<span class="sv-cl"><b>Quiero este</b><small>${esc(sv.n)}</small></span><span class="sv-cp num">${pTxt(sv)}</span></button>`:''}</div></div><button class="sv-nav n" data-a="snext" aria-label="Siguiente">${ic('chevR')}</button></div>`;
   $('#sroot .sv-ft p').textContent=s.cap;
   SV.t0=performance.now();SV.el=0;
 }
 function tickStory(now,tk){
   if(!SV||SV.tok!==tk)return;
   const b=$('#sroot .sv-bars i:nth-child('+(SV.i+1)+') b');
-  if(!SV.paused){const p=Math.min(1,(SV.el+(now-SV.t0))/(bimg(SV.list[SV.i])?12000:6000));if(b)b.style.width=p*100+'%';if(p>=1){nextStory();}}
+  const vd=$('#sroot .sv-vid');if(vd){if(SV.paused&&!vd.paused)vd.pause();else if(!SV.paused&&vd.paused)vd.play().catch(()=>{})}
+  if(!SV.paused){const dur=vd&&vd.duration>0&&isFinite(vd.duration)?Math.min(15,Math.max(6,vd.duration))*1000:(vidOf(SV.list[SV.i])?10000:bimg(SV.list[SV.i])?12000:6000);const p=Math.min(1,(SV.el+(now-SV.t0))/dur);if(b)b.style.width=p*100+'%';if(p>=1){nextStory();}}
   requestAnimationFrame(n=>tickStory(n,tk));
 }
 function nextStory(){if(SV.i<SV.list.length-1){SV.i++;drawStory()}else if(SV.gi<SV.g.length-1&&SV.list===SV.g[SV.gi].list){SV.gi++;SV.list=SV.g[SV.gi].list;SV.i=0;drawStory()}else closeStories()}
@@ -3973,7 +3982,7 @@ function render(){
   const r=route();
   if(r!=='reservar'&&B.mode==='salon'&&B.step===6)B=freshB();
   let V={inicio:vHome,reservar:vBook,'mis-citas':vMine,salon:vSalon,chica:vStaff,propuesta:vProp}[r]||vHome;
-  if(SB){if(LOADING||CLOUDERR)V=vLoading;else if(['salon','chica'].includes(r)&&!ROLE)V=vLogin;else if(EMPTY&&!ROLE&&r!=='propuesta')V=vEmpty}
+  if(SB){if(LOADING||CLOUDERR)V=vLoading;else if(['salon','chica'].includes(r)&&!ROLE){if(/entrar/.test(location.search))V=vLogin;else{V=vLoading;location.replace('/demo/#'+r)}}else if(EMPTY&&!ROLE&&r!=='propuesta')V=vEmpty}
   $('#app').innerHTML=V();renderTop();
   if(r==='reservar'&&B.step===3){const d=$('#days .day.on');d&&d.scrollIntoView({block:'nearest',inline:'center'})}
   tick();
